@@ -1324,14 +1324,19 @@
 .end method
 
 .method public onRefreshStarted(Landroid/view/View;)V
-    .locals 0
+    .locals 2
     .param p1, "view"    # Landroid/view/View;
 
     .prologue
-    .line 516
-    invoke-virtual {p0}, Lim/doit/pro/activity/TaskListFragment;->sendSyncManyBroadcast()V
+    # r61: 下拉刷新原"发同步广播给已中和的 DoitService"改为上传 GitHub 备份
+    invoke-virtual {p0}, Lim/doit/pro/activity/TaskListFragment;->getActivity()Landroid/app/Activity;
 
-    .line 517
+    move-result-object v0
+
+    iget-object v1, p0, Lim/doit/pro/activity/TaskListFragment;->mPullToRefreshLayout:Lim/doit/pro/ui/component/pullrefresh/PullToRefreshLayout;
+
+    invoke-static {v0, v1}, Lim/doit/pro/github/PullBackup;->backup(Landroid/app/Activity;Lim/doit/pro/ui/component/pullrefresh/PullToRefreshLayout;)V
+
     return-void
 .end method
 

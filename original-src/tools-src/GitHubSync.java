@@ -127,6 +127,11 @@ public class GitHubSync {
     // ---------- 上传 / 下载（引擎，回调在主线程） ----------
 
     public static void doUpload(final Activity a, final Runnable onDone) {
+        doUpload(a, onDone, null);
+    }
+
+    /** r61: 三参重载——失败也有回调（下拉刷新场景用它收尾动画，两参版失败不回调） */
+    public static void doUpload(final Activity a, final Runnable onDone, final Runnable onFail) {
         runAsync(a, "正在上传备份…", new Worker() {
             @Override
             public void run(Context c) throws Exception {
@@ -144,7 +149,7 @@ public class GitHubSync {
                 }
                 setLastSync(c, "上传");
             }
-        }, onDone);
+        }, onDone, onFail);
     }
 
     public static void doRestore(final Activity a, final Runnable onDone) {
@@ -343,6 +348,11 @@ public class GitHubSync {
     // ---------- 工具 ----------
 
     private static void runAsync(final Activity a, final String doing, final Worker w, final Runnable ok) {
+        runAsync(a, doing, w, ok, null);
+    }
+
+    /** r61: 五参版——失败时回调 fail（主线程），供下拉刷新等需要失败收尾的调用方使用 */
+    private static void runAsync(final Activity a, final String doing, final Worker w, final Runnable ok, final Runnable fail) {
         toast(a, doing);
         new Thread(new Runnable() {
             @Override
@@ -356,6 +366,7 @@ public class GitHubSync {
                         @Override
                         public void run() { toast(a, "同步失败: " + msg); }
                     });
+                    if (fail != null) MAIN.post(fail);
                 }
             }
         }).start();

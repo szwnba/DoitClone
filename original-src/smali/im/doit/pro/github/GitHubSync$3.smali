@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lim/doit/pro/github/GitHubSync;->doUpload(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    value = Lim/doit/pro/github/GitHubSync;->doUpload(Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 130
+    .line 135
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,12 +37,12 @@
         }
     .end annotation
 
-    .line 133
+    .line 138
     invoke-static {p1}, Lim/doit/pro/github/GitHubSync;->access$000(Landroid/content/Context;)[B
 
     move-result-object v0
 
-    .line 134
+    .line 139
     invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->access$100([B)[B
 
     move-result-object v0
@@ -53,7 +53,7 @@
 
     move-result-object v0
 
-    .line 135
+    .line 140
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -88,17 +88,17 @@
 
     move-result-object v1
 
-    .line 136
+    .line 141
     invoke-static {p1, v1}, Lim/doit/pro/github/GitHubSync;->access$200(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 137
+    .line 142
     new-instance v3, Lorg/json/JSONObject;
 
     invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
 
-    .line 138
+    .line 143
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -125,19 +125,19 @@
 
     invoke-virtual {v3, v5, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 139
+    .line 144
     const-string v4, "content"
 
     invoke-virtual {v3, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 140
+    .line 145
     if-eqz v2, :cond_61
 
     const-string v0, "sha"
 
     invoke-virtual {v3, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    .line 141
+    .line 146
     :cond_61
     const-string v0, "PUT"
 
@@ -149,7 +149,7 @@
 
     move-result-object v0
 
-    .line 142
+    .line 147
     iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
 
     const/16 v2, 0xc8
@@ -164,7 +164,7 @@
 
     goto :goto_a3
 
-    .line 143
+    .line 148
     :cond_78
     new-instance p1, Ljava/io/IOException;
 
@@ -208,13 +208,13 @@
 
     throw p1
 
-    .line 145
+    .line 150
     :cond_a3
     :goto_a3
     const-string v0, "\u4e0a\u4f20"
 
     invoke-static {p1, v0}, Lim/doit/pro/github/GitHubSync;->setLastSync(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 146
+    .line 151
     return-void
 .end method

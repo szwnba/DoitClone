@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 355
+    .line 365
     iput-object p1, p0, Lim/doit/pro/github/GitHubSync$6$1;->this$0:Lim/doit/pro/github/GitHubSync$6;
 
     iput-object p2, p0, Lim/doit/pro/github/GitHubSync$6$1;->val$msg:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 4
 
-    .line 357
+    .line 367
     iget-object v0, p0, Lim/doit/pro/github/GitHubSync$6$1;->this$0:Lim/doit/pro/github/GitHubSync$6;
 
     iget-object v0, v0, Lim/doit/pro/github/GitHubSync$6;->val$a:Landroid/app/Activity;

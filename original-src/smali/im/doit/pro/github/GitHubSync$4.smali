@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 151
+    .line 156
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,7 +37,7 @@
         }
     .end annotation
 
-    .line 154
+    .line 159
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -72,7 +72,7 @@
 
     move-result-object v0
 
-    .line 155
+    .line 160
     const-string v1, "GET"
 
     const/4 v2, 0x0
@@ -81,21 +81,21 @@
 
     move-result-object v0
 
-    .line 156
+    .line 161
     iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
 
     const/16 v2, 0x194
 
     if-eq v1, v2, :cond_80
 
-    .line 157
+    .line 162
     iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
 
     const/16 v2, 0xc8
 
     if-ne v1, v2, :cond_55
 
-    .line 158
+    .line 163
     new-instance v1, Lorg/json/JSONObject;
 
     iget-object v0, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->body:Ljava/lang/String;
@@ -108,7 +108,7 @@
 
     move-result-object v0
 
-    .line 159
+    .line 164
     const/4 v1, 0x0
 
     invoke-static {v0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
@@ -119,18 +119,18 @@
 
     move-result-object v0
 
-    .line 160
+    .line 165
     invoke-static {p1, v0}, Lim/doit/pro/github/GitHubSync;->access$600(Landroid/content/Context;[B)V
 
-    .line 161
+    .line 166
     const-string v0, "\u4e0b\u8f7d"
 
     invoke-static {p1, v0}, Lim/doit/pro/github/GitHubSync;->setLastSync(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 162
+    .line 167
     return-void
 
-    .line 157
+    .line 162
     :cond_55
     new-instance p1, Ljava/io/IOException;
 
@@ -174,7 +174,7 @@
 
     throw p1
 
-    .line 156
+    .line 161
     :cond_80
     new-instance p1, Ljava/io/IOException;
 

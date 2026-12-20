@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lim/doit/pro/github/GitHubSync;->runAsync(Landroid/app/Activity;Ljava/lang/String;Lim/doit/pro/github/GitHubSync$Worker;Ljava/lang/Runnable;)V
+    value = Lim/doit/pro/github/GitHubSync;->runAsync(Landroid/app/Activity;Ljava/lang/String;Lim/doit/pro/github/GitHubSync$Worker;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,26 +20,30 @@
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
+.field final synthetic val$fail:Ljava/lang/Runnable;
+
 .field final synthetic val$ok:Ljava/lang/Runnable;
 
 .field final synthetic val$w:Lim/doit/pro/github/GitHubSync$Worker;
 
 
 # direct methods
-.method constructor <init>(Lim/doit/pro/github/GitHubSync$Worker;Landroid/app/Activity;Ljava/lang/Runnable;)V
-    .registers 4
+.method constructor <init>(Lim/doit/pro/github/GitHubSync$Worker;Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 347
+    .line 357
     iput-object p1, p0, Lim/doit/pro/github/GitHubSync$6;->val$w:Lim/doit/pro/github/GitHubSync$Worker;
 
     iput-object p2, p0, Lim/doit/pro/github/GitHubSync$6;->val$a:Landroid/app/Activity;
 
     iput-object p3, p0, Lim/doit/pro/github/GitHubSync$6;->val$ok:Ljava/lang/Runnable;
+
+    iput-object p4, p0, Lim/doit/pro/github/GitHubSync$6;->val$fail:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -51,7 +55,7 @@
 .method public run()V
     .registers 4
 
-    .line 351
+    .line 361
     :try_start_0
     iget-object v0, p0, Lim/doit/pro/github/GitHubSync$6;->val$w:Lim/doit/pro/github/GitHubSync$Worker;
 
@@ -59,7 +63,7 @@
 
     invoke-interface {v0, v1}, Lim/doit/pro/github/GitHubSync$Worker;->run(Landroid/content/Context;)V
 
-    .line 352
+    .line 362
     invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$900()Landroid/os/Handler;
 
     move-result-object v0
@@ -70,14 +74,14 @@
     :try_end_10
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_10} :catch_11
 
-    .line 359
-    goto :goto_31
+    .line 370
+    goto :goto_3e
 
-    .line 353
+    .line 363
     :catch_11
     move-exception v0
 
-    .line 354
+    .line 364
     invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
     move-result-object v1
@@ -99,7 +103,7 @@
 
     move-result-object v0
 
-    .line 355
+    .line 365
     :goto_25
     invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$900()Landroid/os/Handler;
 
@@ -111,7 +115,21 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 360
-    :goto_31
+    .line 369
+    iget-object v0, p0, Lim/doit/pro/github/GitHubSync$6;->val$fail:Ljava/lang/Runnable;
+
+    if-eqz v0, :cond_3e
+
+    invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$900()Landroid/os/Handler;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lim/doit/pro/github/GitHubSync$6;->val$fail:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 371
+    :cond_3e
+    :goto_3e
     return-void
 .end method
