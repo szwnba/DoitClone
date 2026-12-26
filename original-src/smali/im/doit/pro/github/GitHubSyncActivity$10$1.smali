@@ -25,7 +25,7 @@
 .method constructor <init>(Lim/doit/pro/github/GitHubSyncActivity$10;)V
     .registers 2
 
-    .line 162
+    .line 182
     iput-object p1, p0, Lim/doit/pro/github/GitHubSyncActivity$10$1;->this$1:Lim/doit/pro/github/GitHubSyncActivity$10;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,10 +38,18 @@
 .method public run()V
     .registers 11
 
-    .line 165
+    .line 185
     iget-object v0, p0, Lim/doit/pro/github/GitHubSyncActivity$10$1;->this$1:Lim/doit/pro/github/GitHubSyncActivity$10;
 
     iget-object v1, v0, Lim/doit/pro/github/GitHubSyncActivity$10;->this$0:Lim/doit/pro/github/GitHubSyncActivity;
+
+    new-instance v6, Lim/doit/pro/github/GitHubSyncActivity$10$1$1;
+
+    invoke-direct {v6, p0}, Lim/doit/pro/github/GitHubSyncActivity$10$1$1;-><init>(Lim/doit/pro/github/GitHubSyncActivity$10$1;)V
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
 
     const-string v2, "dialog_ghs_confirm"
 
@@ -51,23 +59,15 @@
 
     const-string v5, "\u91cd\u542f"
 
-    new-instance v6, Lim/doit/pro/github/GitHubSyncActivity$10$1$1;
-
-    invoke-direct {v6, p0}, Lim/doit/pro/github/GitHubSyncActivity$10$1$1;-><init>(Lim/doit/pro/github/GitHubSyncActivity$10$1;)V
-
     const/4 v7, 0x0
-
-    const/4 v8, 0x0
-
-    const/4 v9, 0x0
 
     invoke-static/range {v1 .. v9}, Lim/doit/pro/github/GitHubSyncActivity;->access$500(Lim/doit/pro/github/GitHubSyncActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lim/doit/pro/github/GitHubSyncActivity$OnOk;ZLjava/lang/String;Z)Landroid/app/Dialog;
 
     move-result-object v0
 
-    .line 173
+    .line 193
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    .line 174
+    .line 194
     return-void
 .end method

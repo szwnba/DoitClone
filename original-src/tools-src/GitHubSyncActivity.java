@@ -16,6 +16,7 @@ import im.doit.pro.activity.DSwipeBackBaseActivity;
 import im.doit.pro.activity.listener.OnLayoutClickListener;
 import im.doit.pro.ui.component.DButton;
 import im.doit.pro.ui.component.LabelArrowButton;
+import im.doit.pro.ui.component.LabelSwitchButton;
 
 /** GitHub 同步页 —— 样式仿原版"提醒"设置页（蓝色标题栏 + 白色分块行 + 原版扁平对话框） */
 public class GitHubSyncActivity extends DSwipeBackBaseActivity {
@@ -65,6 +66,29 @@ public class GitHubSyncActivity extends DSwipeBackBaseActivity {
         row(id("ghs_restore"), new OnLayoutClickListener() {
             @Override
             public void click(View v) { onRestore(); }
+        });
+        wireSchedule();
+    }
+
+    /** r62: 定时备份开关（原版 LabelSwitchButton）。先回填状态再挂监听，避免回填误触发 */
+    private void wireSchedule() {
+        View v = findViewById(id("ghs_schedule"));
+        if (!(v instanceof LabelSwitchButton)) return;
+        final LabelSwitchButton sw = (LabelSwitchButton) v;
+        sw.setChecked(ScheduledBackup.enabled(this));
+        sw.setOnSwitchCheckedChangeListener(new LabelSwitchButton.OnSwitchCheckedChangeListener() {
+            @Override
+            public void onChange(android.widget.CompoundButton button, boolean isChecked) {
+                if (isChecked && GitHubSync.token(GitHubSyncActivity.this).length() == 0) {
+                    GitHubSync.toast(GitHubSyncActivity.this, "请先配置 GitHub Token");
+                    sw.setChecked(false);
+                    return;
+                }
+                ScheduledBackup.setEnabled(GitHubSyncActivity.this, isChecked);
+                GitHubSync.toast(GitHubSyncActivity.this, isChecked
+                        ? "已开启：每天 9–23 点，每 2 小时自动备份"
+                        : "已关闭定时备份");
+            }
         });
     }
 

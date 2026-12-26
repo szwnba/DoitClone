@@ -25,7 +25,7 @@
 .method constructor <init>(Lim/doit/pro/github/GitHubSyncActivity;)V
     .registers 2
 
-    .line 210
+    .line 230
     iput-object p1, p0, Lim/doit/pro/github/GitHubSyncActivity$13;->this$0:Lim/doit/pro/github/GitHubSyncActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public ok(Ljava/lang/String;)V
     .registers 5
 
-    .line 213
+    .line 233
     if-nez p1, :cond_5
 
     const-string p1, ""
@@ -50,7 +50,7 @@
 
     move-result-object p1
 
-    .line 214
+    .line 234
     :goto_9
     iget-object v0, p0, Lim/doit/pro/github/GitHubSyncActivity$13;->this$0:Lim/doit/pro/github/GitHubSyncActivity;
 
@@ -70,7 +70,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 215
+    .line 235
     iget-object v0, p0, Lim/doit/pro/github/GitHubSyncActivity$13;->this$0:Lim/doit/pro/github/GitHubSyncActivity;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -93,6 +93,6 @@
 
     invoke-static {v0, p1}, Lim/doit/pro/github/GitHubSync;->toast(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 216
+    .line 236
     return-void
 .end method

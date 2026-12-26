@@ -114,6 +114,12 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
             </intent-filter>
         </receiver>
+        <receiver android:enabled="true" android:exported="true" android:name="im.doit.pro.github.ScheduledBackup">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
         <receiver android:enabled="true" android:name="im.doit.pro.receiver.DoitSyncReceiver" android:permission="im.doit.pro.receiver.DoitSyncReceiver">
             <intent-filter>
                 <action android:name="im.doit.pro.receiver.DoitSyncReceiver"/>

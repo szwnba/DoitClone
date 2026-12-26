@@ -15,7 +15,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 21
+    .line 22
     invoke-direct {p0}, Lim/doit/pro/activity/DSwipeBackBaseActivity;-><init>()V
 
     return-void
@@ -24,7 +24,7 @@
 .method static synthetic access$000(Lim/doit/pro/github/GitHubSyncActivity;)V
     .registers 1
 
-    .line 21
+    .line 22
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->editToken()V
 
     return-void
@@ -33,7 +33,7 @@
 .method static synthetic access$100(Lim/doit/pro/github/GitHubSyncActivity;)V
     .registers 1
 
-    .line 21
+    .line 22
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->editRepo()V
 
     return-void
@@ -42,7 +42,7 @@
 .method static synthetic access$200(Lim/doit/pro/github/GitHubSyncActivity;)V
     .registers 1
 
-    .line 21
+    .line 22
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->editIssueRepo()V
 
     return-void
@@ -51,7 +51,7 @@
 .method static synthetic access$300(Lim/doit/pro/github/GitHubSyncActivity;)V
     .registers 1
 
-    .line 21
+    .line 22
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->onUpload()V
 
     return-void
@@ -60,7 +60,7 @@
 .method static synthetic access$400(Lim/doit/pro/github/GitHubSyncActivity;)V
     .registers 1
 
-    .line 21
+    .line 22
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->onRestore()V
 
     return-void
@@ -69,7 +69,7 @@
 .method static synthetic access$500(Lim/doit/pro/github/GitHubSyncActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lim/doit/pro/github/GitHubSyncActivity$OnOk;ZLjava/lang/String;Z)Landroid/app/Dialog;
     .registers 9
 
-    .line 21
+    .line 22
     invoke-direct/range {p0 .. p8}, Lim/doit/pro/github/GitHubSyncActivity;->appDialog(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lim/doit/pro/github/GitHubSyncActivity$OnOk;ZLjava/lang/String;Z)Landroid/app/Dialog;
 
     move-result-object p0
@@ -80,7 +80,7 @@
 .method private appDialog(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lim/doit/pro/github/GitHubSyncActivity$OnOk;ZLjava/lang/String;Z)Landroid/app/Dialog;
     .registers 11
 
-    .line 99
+    .line 123
     new-instance p6, Landroid/app/Dialog;
 
     const-string v0, "Theme.Doit.Light.Dialog"
@@ -93,7 +93,7 @@
 
     invoke-direct {p6, p0, v0}, Landroid/app/Dialog;-><init>(Landroid/content/Context;I)V
 
-    .line 100
+    .line 124
     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
     move-result-object v0
@@ -110,7 +110,7 @@
 
     move-result-object p1
 
-    .line 101
+    .line 125
     const-string v0, "title"
 
     invoke-direct {p0, v0}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -125,10 +125,10 @@
 
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 102
+    .line 126
     if-eqz p3, :cond_3c
 
-    .line 103
+    .line 127
     const-string p2, "ghs_msg"
 
     invoke-direct {p0, p2}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -143,7 +143,7 @@
 
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 105
+    .line 129
     :cond_3c
     const-string p2, "ghs_input"
 
@@ -157,21 +157,21 @@
 
     check-cast p2, Landroid/widget/EditText;
 
-    .line 106
+    .line 130
     if-eqz p2, :cond_5f
 
-    .line 107
+    .line 131
     if-eqz p8, :cond_51
 
     const/16 p3, 0x81
 
     invoke-virtual {p2, p3}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 108
+    .line 132
     :cond_51
     invoke-virtual {p2, p7}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 109
+    .line 133
     invoke-virtual {p2}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
 
     move-result-object p3
@@ -182,7 +182,7 @@
 
     invoke-virtual {p2, p3}, Landroid/widget/EditText;->setSelection(I)V
 
-    .line 111
+    .line 135
     :cond_5f
     const-string p3, "cancel_btn"
 
@@ -196,7 +196,7 @@
 
     check-cast p3, Lim/doit/pro/ui/component/DButton;
 
-    .line 112
+    .line 136
     const-string p7, "ok_btn"
 
     invoke-direct {p0, p7}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -209,37 +209,47 @@
 
     check-cast p7, Lim/doit/pro/ui/component/DButton;
 
-    .line 113
+    .line 137
     if-eqz p4, :cond_7c
 
     invoke-virtual {p7, p4}, Lim/doit/pro/ui/component/DButton;->setText(Ljava/lang/CharSequence;)V
 
-    .line 114
+    .line 138
     :cond_7c
-    new-instance p4, Lim/doit/pro/github/GitHubSyncActivity$6;
+    new-instance p4, Lim/doit/pro/github/GitHubSyncActivity$7;
 
-    invoke-direct {p4, p0, p6}, Lim/doit/pro/github/GitHubSyncActivity$6;-><init>(Lim/doit/pro/github/GitHubSyncActivity;Landroid/app/Dialog;)V
+    invoke-direct {p4, p0, p6}, Lim/doit/pro/github/GitHubSyncActivity$7;-><init>(Lim/doit/pro/github/GitHubSyncActivity;Landroid/app/Dialog;)V
 
     invoke-virtual {p3, p4}, Lim/doit/pro/ui/component/DButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 118
-    new-instance p3, Lim/doit/pro/github/GitHubSyncActivity$7;
+    .line 142
+    new-instance p3, Lim/doit/pro/github/GitHubSyncActivity$8;
 
-    invoke-direct {p3, p0, p6, p5, p2}, Lim/doit/pro/github/GitHubSyncActivity$7;-><init>(Lim/doit/pro/github/GitHubSyncActivity;Landroid/app/Dialog;Lim/doit/pro/github/GitHubSyncActivity$OnOk;Landroid/widget/EditText;)V
+    invoke-direct {p3, p0, p6, p5, p2}, Lim/doit/pro/github/GitHubSyncActivity$8;-><init>(Lim/doit/pro/github/GitHubSyncActivity;Landroid/app/Dialog;Lim/doit/pro/github/GitHubSyncActivity$OnOk;Landroid/widget/EditText;)V
 
     invoke-virtual {p7, p3}, Lim/doit/pro/ui/component/DButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 125
+    .line 149
     invoke-virtual {p6, p1}, Landroid/app/Dialog;->setContentView(Landroid/view/View;)V
 
-    .line 126
+    .line 150
     return-object p6
 .end method
 
 .method private editIssueRepo()V
     .registers 10
 
-    .line 191
+    .line 215
+    new-instance v5, Lim/doit/pro/github/GitHubSyncActivity$12;
+
+    invoke-direct {v5, p0}, Lim/doit/pro/github/GitHubSyncActivity$12;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
+
+    .line 225
+    invoke-static {p0}, Lim/doit/pro/github/IssuePickerActivity;->issueRepo(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 215
     const-string v1, "dialog_ghs_input"
 
     const-string v2, "Issue \u4ed3\u5e93"
@@ -248,37 +258,37 @@
 
     const-string v4, "\u4fdd\u5b58"
 
-    new-instance v5, Lim/doit/pro/github/GitHubSyncActivity$11;
-
-    invoke-direct {v5, p0}, Lim/doit/pro/github/GitHubSyncActivity$11;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
-
     const/4 v6, 0x1
-
-    .line 201
-    invoke-static {p0}, Lim/doit/pro/github/IssuePickerActivity;->issueRepo(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v7
 
     const/4 v8, 0x0
 
-    .line 191
     move-object v0, p0
 
     invoke-direct/range {v0 .. v8}, Lim/doit/pro/github/GitHubSyncActivity;->appDialog(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lim/doit/pro/github/GitHubSyncActivity$OnOk;ZLjava/lang/String;Z)Landroid/app/Dialog;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 201
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    .line 225
+    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    .line 202
+    .line 226
     return-void
 .end method
 
 .method private editRepo()V
     .registers 10
 
-    .line 205
+    .line 229
+    new-instance v5, Lim/doit/pro/github/GitHubSyncActivity$13;
+
+    invoke-direct {v5, p0}, Lim/doit/pro/github/GitHubSyncActivity$13;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
+
+    .line 237
+    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->repo(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 229
     const-string v1, "dialog_ghs_input"
 
     const-string v2, "\u540c\u6b65\u4ed3\u5e93"
@@ -287,37 +297,37 @@
 
     const-string v4, "\u4fdd\u5b58"
 
-    new-instance v5, Lim/doit/pro/github/GitHubSyncActivity$12;
-
-    invoke-direct {v5, p0}, Lim/doit/pro/github/GitHubSyncActivity$12;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
-
     const/4 v6, 0x1
-
-    .line 213
-    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->repo(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v7
 
     const/4 v8, 0x0
 
-    .line 205
     move-object v0, p0
 
     invoke-direct/range {v0 .. v8}, Lim/doit/pro/github/GitHubSyncActivity;->appDialog(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lim/doit/pro/github/GitHubSyncActivity$OnOk;ZLjava/lang/String;Z)Landroid/app/Dialog;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 213
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    .line 237
+    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    .line 214
+    .line 238
     return-void
 .end method
 
 .method private editToken()V
     .registers 10
 
-    .line 177
+    .line 201
+    new-instance v5, Lim/doit/pro/github/GitHubSyncActivity$11;
+
+    invoke-direct {v5, p0}, Lim/doit/pro/github/GitHubSyncActivity$11;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
+
+    .line 211
+    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->token(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 201
     const-string v1, "dialog_ghs_input"
 
     const-string v2, "GitHub Token"
@@ -326,37 +336,27 @@
 
     const-string v4, "\u4fdd\u5b58"
 
-    new-instance v5, Lim/doit/pro/github/GitHubSyncActivity$10;
-
-    invoke-direct {v5, p0}, Lim/doit/pro/github/GitHubSyncActivity$10;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
-
     const/4 v6, 0x1
-
-    .line 187
-    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->token(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v7
 
     const/4 v8, 0x1
 
-    .line 177
     move-object v0, p0
 
     invoke-direct/range {v0 .. v8}, Lim/doit/pro/github/GitHubSyncActivity;->appDialog(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lim/doit/pro/github/GitHubSyncActivity$OnOk;ZLjava/lang/String;Z)Landroid/app/Dialog;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 187
-    invoke-virtual {v0}, Landroid/app/Dialog;->show()V
+    .line 211
+    invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    .line 188
+    .line 212
     return-void
 .end method
 
 .method private hasToken()Z
     .registers 2
 
-    .line 130
+    .line 154
     invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->token(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -367,20 +367,20 @@
 
     if-nez v0, :cond_14
 
-    .line 131
+    .line 155
     const-string v0, "\u8bf7\u5148\u8bbe\u7f6e Token"
 
     invoke-static {p0, v0}, Lim/doit/pro/github/GitHubSync;->toast(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 132
+    .line 156
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->editToken()V
 
-    .line 133
+    .line 157
     const/4 v0, 0x0
 
     return v0
 
-    .line 135
+    .line 159
     :cond_14
     const/4 v0, 0x1
 
@@ -390,7 +390,7 @@
 .method private id(Ljava/lang/String;)I
     .registers 5
 
-    .line 28
+    .line 29
     invoke-virtual {p0}, Lim/doit/pro/github/GitHubSyncActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -411,7 +411,7 @@
 .method private onRestore()V
     .registers 11
 
-    .line 152
+    .line 176
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->hasToken()Z
 
     move-result v0
@@ -420,8 +420,16 @@
 
     return-void
 
-    .line 153
+    .line 177
     :cond_7
+    new-instance v6, Lim/doit/pro/github/GitHubSyncActivity$10;
+
+    invoke-direct {v6, p0}, Lim/doit/pro/github/GitHubSyncActivity$10;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
     const-string v2, "dialog_ghs_confirm"
 
     const-string v3, "\u4ece GitHub \u6062\u590d"
@@ -430,15 +438,7 @@
 
     const-string v5, "\u6062\u590d"
 
-    new-instance v6, Lim/doit/pro/github/GitHubSyncActivity$9;
-
-    invoke-direct {v6, p0}, Lim/doit/pro/github/GitHubSyncActivity$9;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
-
     const/4 v7, 0x0
-
-    const/4 v8, 0x0
-
-    const/4 v9, 0x0
 
     move-object v1, p0
 
@@ -446,17 +446,17 @@
 
     move-result-object v0
 
-    .line 173
+    .line 197
     invoke-virtual {v0}, Landroid/app/Dialog;->show()V
 
-    .line 174
+    .line 198
     return-void
 .end method
 
 .method private onUpload()V
     .registers 2
 
-    .line 141
+    .line 165
     invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->hasToken()Z
 
     move-result v0
@@ -465,22 +465,22 @@
 
     return-void
 
-    .line 142
+    .line 166
     :cond_7
-    new-instance v0, Lim/doit/pro/github/GitHubSyncActivity$8;
+    new-instance v0, Lim/doit/pro/github/GitHubSyncActivity$9;
 
-    invoke-direct {v0, p0}, Lim/doit/pro/github/GitHubSyncActivity$8;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
+    invoke-direct {v0, p0}, Lim/doit/pro/github/GitHubSyncActivity$9;-><init>(Lim/doit/pro/github/GitHubSyncActivity;)V
 
     invoke-static {p0, v0}, Lim/doit/pro/github/GitHubSync;->doUpload(Landroid/app/Activity;Ljava/lang/Runnable;)V
 
-    .line 149
+    .line 173
     return-void
 .end method
 
 .method private res(Ljava/lang/String;Ljava/lang/String;)I
     .registers 5
 
-    .line 32
+    .line 33
     invoke-virtual {p0}, Lim/doit/pro/github/GitHubSyncActivity;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -499,23 +499,66 @@
 .method private row(ILim/doit/pro/activity/listener/OnLayoutClickListener;)V
     .registers 4
 
-    .line 72
+    .line 96
     invoke-virtual {p0, p1}, Lim/doit/pro/github/GitHubSyncActivity;->findViewById(I)Landroid/view/View;
 
     move-result-object p1
 
-    .line 73
+    .line 97
     instance-of v0, p1, Lim/doit/pro/ui/component/LabelArrowButton;
 
     if-eqz v0, :cond_d
 
-    .line 74
+    .line 98
     check-cast p1, Lim/doit/pro/ui/component/LabelArrowButton;
 
     invoke-virtual {p1, p2}, Lim/doit/pro/ui/component/LabelArrowButton;->setOnLayoutClickListener(Lim/doit/pro/activity/listener/OnLayoutClickListener;)V
 
-    .line 76
+    .line 100
     :cond_d
+    return-void
+.end method
+
+.method private wireSchedule()V
+    .registers 3
+
+    .line 75
+    const-string v0, "ghs_schedule"
+
+    invoke-direct {p0, v0}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Lim/doit/pro/github/GitHubSyncActivity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    .line 76
+    instance-of v1, v0, Lim/doit/pro/ui/component/LabelSwitchButton;
+
+    if-nez v1, :cond_f
+
+    return-void
+
+    .line 77
+    :cond_f
+    check-cast v0, Lim/doit/pro/ui/component/LabelSwitchButton;
+
+    .line 78
+    invoke-static {p0}, Lim/doit/pro/github/ScheduledBackup;->enabled(Landroid/content/Context;)Z
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Lim/doit/pro/ui/component/LabelSwitchButton;->setChecked(Z)V
+
+    .line 79
+    new-instance v1, Lim/doit/pro/github/GitHubSyncActivity$6;
+
+    invoke-direct {v1, p0, v0}, Lim/doit/pro/github/GitHubSyncActivity$6;-><init>(Lim/doit/pro/github/GitHubSyncActivity;Lim/doit/pro/ui/component/LabelSwitchButton;)V
+
+    invoke-virtual {v0, v1}, Lim/doit/pro/ui/component/LabelSwitchButton;->setOnSwitchCheckedChangeListener(Lim/doit/pro/ui/component/LabelSwitchButton$OnSwitchCheckedChangeListener;)V
+
+    .line 93
     return-void
 .end method
 
@@ -524,10 +567,10 @@
 .method protected onCreate(Landroid/os/Bundle;)V
     .registers 4
 
-    .line 37
+    .line 38
     invoke-super {p0, p1}, Lim/doit/pro/activity/DSwipeBackBaseActivity;->onCreate(Landroid/os/Bundle;)V
 
-    .line 38
+    .line 39
     const-string p1, "activity_github_sync"
 
     const-string v0, "layout"
@@ -538,15 +581,15 @@
 
     invoke-virtual {p0, p1}, Lim/doit/pro/github/GitHubSyncActivity;->setContentView(I)V
 
-    .line 40
+    .line 41
     invoke-virtual {p0}, Lim/doit/pro/github/GitHubSyncActivity;->getActionBar()Landroid/app/ActionBar;
 
     move-result-object p1
 
-    .line 41
+    .line 42
     if-eqz p1, :cond_2d
 
-    .line 42
+    .line 43
     const-string v0, "ghs_title"
 
     const-string v1, "string"
@@ -557,23 +600,23 @@
 
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setTitle(I)V
 
-    .line 43
+    .line 44
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setDisplayHomeAsUpEnabled(Z)V
 
-    .line 44
+    .line 45
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setHomeButtonEnabled(Z)V
 
-    .line 45
+    .line 46
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setDisplayShowTitleEnabled(Z)V
 
-    .line 46
+    .line 47
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/app/ActionBar;->setDisplayUseLogoEnabled(Z)V
 
-    .line 49
+    .line 50
     :cond_2d
     const-string p1, "ghs_token"
 
@@ -587,7 +630,7 @@
 
     invoke-direct {p0, p1, v0}, Lim/doit/pro/github/GitHubSyncActivity;->row(ILim/doit/pro/activity/listener/OnLayoutClickListener;)V
 
-    .line 53
+    .line 54
     const-string p1, "ghs_repo"
 
     invoke-direct {p0, p1}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -600,7 +643,7 @@
 
     invoke-direct {p0, p1, v0}, Lim/doit/pro/github/GitHubSyncActivity;->row(ILim/doit/pro/activity/listener/OnLayoutClickListener;)V
 
-    .line 57
+    .line 58
     const-string p1, "ghs_issue_repo"
 
     invoke-direct {p0, p1}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -613,7 +656,7 @@
 
     invoke-direct {p0, p1, v0}, Lim/doit/pro/github/GitHubSyncActivity;->row(ILim/doit/pro/activity/listener/OnLayoutClickListener;)V
 
-    .line 61
+    .line 62
     const-string p1, "ghs_upload"
 
     invoke-direct {p0, p1}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -626,7 +669,7 @@
 
     invoke-direct {p0, p1, v0}, Lim/doit/pro/github/GitHubSyncActivity;->row(ILim/doit/pro/activity/listener/OnLayoutClickListener;)V
 
-    .line 65
+    .line 66
     const-string p1, "ghs_restore"
 
     invoke-direct {p0, p1}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -639,14 +682,17 @@
 
     invoke-direct {p0, p1, v0}, Lim/doit/pro/github/GitHubSyncActivity;->row(ILim/doit/pro/activity/listener/OnLayoutClickListener;)V
 
-    .line 69
+    .line 70
+    invoke-direct {p0}, Lim/doit/pro/github/GitHubSyncActivity;->wireSchedule()V
+
+    .line 71
     return-void
 .end method
 
 .method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
     .registers 4
 
-    .line 89
+    .line 113
     invoke-interface {p1}, Landroid/view/MenuItem;->getItemId()I
 
     move-result v0
@@ -655,15 +701,15 @@
 
     if-ne v0, v1, :cond_e
 
-    .line 90
+    .line 114
     invoke-virtual {p0}, Lim/doit/pro/github/GitHubSyncActivity;->finish()V
 
-    .line 91
+    .line 115
     const/4 p1, 0x1
 
     return p1
 
-    .line 93
+    .line 117
     :cond_e
     invoke-super {p0, p1}, Lim/doit/pro/activity/DSwipeBackBaseActivity;->onOptionsItemSelected(Landroid/view/MenuItem;)Z
 
@@ -675,10 +721,10 @@
 .method protected onResume()V
     .registers 4
 
-    .line 80
+    .line 104
     invoke-super {p0}, Lim/doit/pro/activity/DSwipeBackBaseActivity;->onResume()V
 
-    .line 81
+    .line 105
     const-string v0, "ghs_last_sync"
 
     invoke-direct {p0, v0}, Lim/doit/pro/github/GitHubSyncActivity;->id(Ljava/lang/String;)I
@@ -691,10 +737,10 @@
 
     check-cast v0, Landroid/widget/TextView;
 
-    .line 82
+    .line 106
     if-eqz v0, :cond_2b
 
-    .line 83
+    .line 107
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -719,7 +765,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 85
+    .line 109
     :cond_2b
     return-void
 .end method

@@ -33,6 +33,8 @@
 
 .field private static final REMOTE_FILE:Ljava/lang/String; = "doitim.db.gz"
 
+.field private static final UPLOAD_LOCK:Ljava/util/concurrent/locks/ReentrantLock;
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -49,6 +51,13 @@
 
     sput-object v0, Lim/doit/pro/github/GitHubSync;->MAIN:Landroid/os/Handler;
 
+    .line 135
+    new-instance v0, Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-direct {v0}, Ljava/util/concurrent/locks/ReentrantLock;-><init>()V
+
+    sput-object v0, Lim/doit/pro/github/GitHubSync;->UPLOAD_LOCK:Ljava/util/concurrent/locks/ReentrantLock;
+
     return-void
 .end method
 
@@ -61,55 +70,30 @@
     return-void
 .end method
 
-.method static synthetic access$000(Landroid/content/Context;)[B
+.method static synthetic access$000()Ljava/util/concurrent/locks/ReentrantLock;
     .registers 1
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/io/IOException;
-        }
-    .end annotation
 
     .line 33
-    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->snapshot(Landroid/content/Context;)[B
+    sget-object v0, Lim/doit/pro/github/GitHubSync;->UPLOAD_LOCK:Ljava/util/concurrent/locks/ReentrantLock;
 
-    move-result-object p0
-
-    return-object p0
+    return-object v0
 .end method
 
-.method static synthetic access$100([B)[B
-    .registers 1
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/io/IOException;
-        }
-    .end annotation
-
-    .line 33
-    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->gzip([B)[B
-
-    move-result-object p0
-
-    return-object p0
-.end method
-
-.method static synthetic access$200(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$100(Landroid/content/Context;Ljava/lang/String;)V
     .registers 2
     .annotation system Ldalvik/annotation/Throws;
         value = {
-            Ljava/io/IOException;
+            Ljava/lang/Exception;
         }
     .end annotation
 
     .line 33
-    invoke-static {p0, p1}, Lim/doit/pro/github/GitHubSync;->remoteSha(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, p1}, Lim/doit/pro/github/GitHubSync;->uploadTo(Landroid/content/Context;Ljava/lang/String;)V
 
-    move-result-object p0
-
-    return-object p0
+    return-void
 .end method
 
-.method static synthetic access$300(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lim/doit/pro/github/GitHubSync$HttpResp;
+.method static synthetic access$200(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lim/doit/pro/github/GitHubSync$HttpResp;
     .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -125,7 +109,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$400(Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$300(Ljava/lang/String;)Ljava/lang/String;
     .registers 1
 
     .line 33
@@ -136,7 +120,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$500([B)[B
+.method static synthetic access$400([B)[B
     .registers 1
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -152,7 +136,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$600(Landroid/content/Context;[B)V
+.method static synthetic access$500(Landroid/content/Context;[B)V
     .registers 2
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -166,7 +150,7 @@
     return-void
 .end method
 
-.method static synthetic access$700(Ljava/io/File;Ljava/lang/String;)V
+.method static synthetic access$600(Ljava/io/File;Ljava/lang/String;)V
     .registers 2
 
     .line 33
@@ -175,7 +159,7 @@
     return-void
 .end method
 
-.method static synthetic access$900()Landroid/os/Handler;
+.method static synthetic access$800()Landroid/os/Handler;
     .registers 1
 
     .line 33
@@ -187,7 +171,7 @@
 .method public static applyPendingRestore(Landroid/content/Context;)V
     .registers 8
 
-    .line 174
+    .line 207
     const-string v0, "pending_restore"
 
     :try_start_2
@@ -195,7 +179,7 @@
 
     move-result-object v1
 
-    .line 175
+    .line 208
     const/4 v2, 0x0
 
     invoke-interface {v1, v0, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
@@ -206,7 +190,7 @@
 
     return-void
 
-    .line 176
+    .line 209
     :cond_e
     const-string v3, "doitim.db"
 
@@ -214,7 +198,7 @@
 
     move-result-object p0
 
-    .line 177
+    .line 210
     new-instance v3, Ljava/io/File;
 
     invoke-virtual {p0}, Ljava/io/File;->getParentFile()Ljava/io/File;
@@ -225,14 +209,14 @@
 
     invoke-direct {v3, v4, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 178
+    .line 211
     invoke-virtual {v3}, Ljava/io/File;->exists()Z
 
     move-result v4
 
     if-nez v4, :cond_31
 
-    .line 179
+    .line 212
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
@@ -243,10 +227,10 @@
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 180
+    .line 213
     return-void
 
-    .line 182
+    .line 215
     :cond_31
     new-instance v4, Ljava/io/File;
 
@@ -276,7 +260,7 @@
 
     invoke-virtual {v4}, Ljava/io/File;->delete()Z
 
-    .line 183
+    .line 216
     new-instance v4, Ljava/io/File;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -305,7 +289,7 @@
 
     invoke-virtual {v4}, Ljava/io/File;->delete()Z
 
-    .line 184
+    .line 217
     new-instance v4, Ljava/io/File;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -334,7 +318,7 @@
 
     invoke-virtual {v4}, Ljava/io/File;->delete()Z
 
-    .line 185
+    .line 218
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
 
     move-result v4
@@ -343,7 +327,7 @@
 
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
-    .line 186
+    .line 219
     :cond_97
     invoke-virtual {v3, p0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
@@ -353,7 +337,7 @@
 
     return-void
 
-    .line 187
+    .line 220
     :cond_9e
     invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
@@ -367,14 +351,14 @@
     :try_end_a9
     .catchall {:try_start_2 .. :try_end_a9} :catchall_aa
 
-    .line 190
+    .line 223
     goto :goto_ab
 
-    .line 188
+    .line 221
     :catchall_aa
     move-exception p0
 
-    .line 191
+    .line 224
     :goto_ab
     return-void
 .end method
@@ -382,21 +366,21 @@
 .method private static brief(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 387
+    .line 420
     const-string v0, ""
 
     if-nez p0, :cond_5
 
     return-object v0
 
-    .line 389
+    .line 422
     :cond_5
     :try_start_5
     new-instance v1, Lorg/json/JSONObject;
 
     invoke-direct {v1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 390
+    .line 423
     const-string v2, "message"
 
     invoke-virtual {v1, v2, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -407,11 +391,11 @@
 
     return-object p0
 
-    .line 391
+    .line 424
     :catch_11
     move-exception v0
 
-    .line 392
+    .line 425
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -433,16 +417,16 @@
 .method public static doRestore(Landroid/app/Activity;Ljava/lang/Runnable;)V
     .registers 4
 
-    .line 156
-    new-instance v0, Lim/doit/pro/github/GitHubSync$4;
+    .line 189
+    new-instance v0, Lim/doit/pro/github/GitHubSync$5;
 
-    invoke-direct {v0}, Lim/doit/pro/github/GitHubSync$4;-><init>()V
+    invoke-direct {v0}, Lim/doit/pro/github/GitHubSync$5;-><init>()V
 
     const-string v1, "\u6b63\u5728\u4e0b\u8f7d\u6062\u590d\u2026"
 
     invoke-static {p0, v1, v0, p1}, Lim/doit/pro/github/GitHubSync;->runAsync(Landroid/app/Activity;Ljava/lang/String;Lim/doit/pro/github/GitHubSync$Worker;Ljava/lang/Runnable;)V
 
-    .line 169
+    .line 202
     return-void
 .end method
 
@@ -461,7 +445,7 @@
 .method public static doUpload(Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
     .registers 5
 
-    .line 135
+    .line 139
     new-instance v0, Lim/doit/pro/github/GitHubSync$3;
 
     invoke-direct {v0}, Lim/doit/pro/github/GitHubSync$3;-><init>()V
@@ -470,7 +454,7 @@
 
     invoke-static {p0, v1, v0, p1, p2}, Lim/doit/pro/github/GitHubSync;->runAsync(Landroid/app/Activity;Ljava/lang/String;Lim/doit/pro/github/GitHubSync$Worker;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
 
-    .line 153
+    .line 150
     return-void
 .end method
 
@@ -560,7 +544,7 @@
         }
     .end annotation
 
-    .line 405
+    .line 438
     new-instance v0, Ljava/util/zip/GZIPInputStream;
 
     new-instance v1, Ljava/io/ByteArrayInputStream;
@@ -569,17 +553,17 @@
 
     invoke-direct {v0, v1}, Ljava/util/zip/GZIPInputStream;-><init>(Ljava/io/InputStream;)V
 
-    .line 406
+    .line 439
     new-instance p0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {p0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 407
+    .line 440
     const/16 v1, 0x2000
 
     new-array v1, v1, [B
 
-    .line 409
+    .line 442
     :goto_13
     invoke-virtual {v0, v1}, Ljava/util/zip/GZIPInputStream;->read([B)I
 
@@ -593,11 +577,11 @@
 
     goto :goto_13
 
-    .line 410
+    .line 443
     :cond_1e
     invoke-virtual {v0}, Ljava/util/zip/GZIPInputStream;->close()V
 
-    .line 411
+    .line 444
     invoke-virtual {p0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p0
@@ -613,23 +597,23 @@
         }
     .end annotation
 
-    .line 397
+    .line 430
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 398
+    .line 431
     new-instance v1, Ljava/util/zip/GZIPOutputStream;
 
     invoke-direct {v1, v0}, Ljava/util/zip/GZIPOutputStream;-><init>(Ljava/io/OutputStream;)V
 
-    .line 399
+    .line 432
     invoke-virtual {v1, p0}, Ljava/util/zip/GZIPOutputStream;->write([B)V
 
-    .line 400
+    .line 433
     invoke-virtual {v1}, Ljava/util/zip/GZIPOutputStream;->close()V
 
-    .line 401
+    .line 434
     invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p0
@@ -645,10 +629,10 @@
         }
     .end annotation
 
-    .line 316
+    .line 349
     nop
 
-    .line 318
+    .line 351
     const/4 v0, 0x0
 
     :try_start_2
@@ -682,21 +666,21 @@
     :try_end_20
     .catchall {:try_start_2 .. :try_end_20} :catchall_c3
 
-    .line 319
+    .line 352
     const/16 v1, 0x3a98
 
     :try_start_22
     invoke-virtual {p2, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 320
+    .line 353
     const v1, 0x1d4c0
 
     invoke-virtual {p2, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 321
+    .line 354
     invoke-virtual {p2, p1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
 
-    .line 322
+    .line 355
     const-string p1, "Authorization"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -723,14 +707,14 @@
 
     invoke-virtual {p2, p1, p0}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 323
+    .line 356
     const-string p0, "Accept"
 
     const-string p1, "application/vnd.github+json"
 
     invoke-virtual {p2, p0, p1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 324
+    .line 357
     const-string p0, "User-Agent"
 
     const-string p1, "DoitLocalSync/1.0"
@@ -739,32 +723,32 @@
     :try_end_58
     .catchall {:try_start_22 .. :try_end_58} :catchall_c0
 
-    .line 325
+    .line 358
     const-string p0, "UTF-8"
 
     if-eqz p3, :cond_7b
 
-    .line 326
+    .line 359
     const/4 p1, 0x1
 
     :try_start_5d
     invoke-virtual {p2, p1}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
 
-    .line 327
+    .line 360
     const-string p1, "Content-Type"
 
     const-string v1, "application/json"
 
     invoke-virtual {p2, p1, v1}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 328
+    .line 361
     invoke-virtual {p2}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
 
     move-result-object p1
     :try_end_6b
     .catchall {:try_start_5d .. :try_end_6b} :catchall_c0
 
-    .line 329
+    .line 362
     :try_start_6b
     invoke-virtual {p3, p0}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
@@ -786,21 +770,21 @@
 
     throw p0
 
-    .line 331
+    .line 364
     :cond_7b
     :goto_7b
     new-instance p1, Lim/doit/pro/github/GitHubSync$HttpResp;
 
     invoke-direct {p1, v0}, Lim/doit/pro/github/GitHubSync$HttpResp;-><init>(Lim/doit/pro/github/GitHubSync$1;)V
 
-    .line 332
+    .line 365
     invoke-virtual {p2}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result p3
 
     iput p3, p1, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
 
-    .line 333
+    .line 366
     iget p3, p1, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
 
     const/16 v0, 0x190
@@ -818,21 +802,21 @@
 
     move-result-object p3
 
-    .line 334
+    .line 367
     :goto_95
     new-instance v0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 335
+    .line 368
     if-eqz p3, :cond_ae
 
-    .line 336
+    .line 369
     const/16 v1, 0x2000
 
     new-array v1, v1, [B
 
-    .line 338
+    .line 371
     :goto_a0
     invoke-virtual {p3, v1}, Ljava/io/InputStream;->read([B)I
 
@@ -846,11 +830,11 @@
 
     goto :goto_a0
 
-    .line 339
+    .line 372
     :cond_ab
     invoke-virtual {p3}, Ljava/io/InputStream;->close()V
 
-    .line 341
+    .line 374
     :cond_ae
     new-instance p3, Ljava/lang/String;
 
@@ -864,19 +848,19 @@
     :try_end_b9
     .catchall {:try_start_72 .. :try_end_b9} :catchall_c0
 
-    .line 342
+    .line 375
     nop
 
-    .line 344
+    .line 377
     if-eqz p2, :cond_bf
 
     invoke-virtual {p2}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 342
+    .line 375
     :cond_bf
     return-object p1
 
-    .line 344
+    .line 377
     :catchall_c0
     move-exception p0
 
@@ -892,7 +876,7 @@
 
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 345
+    .line 378
     :cond_c9
     goto :goto_cb
 
@@ -906,16 +890,16 @@
 .method public static installCrashLogger(Landroid/content/Context;)V
     .registers 3
 
-    .line 197
+    .line 230
     :try_start_0
     invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
 
     move-result-object v0
 
-    .line 198
-    new-instance v1, Lim/doit/pro/github/GitHubSync$5;
+    .line 231
+    new-instance v1, Lim/doit/pro/github/GitHubSync$6;
 
-    invoke-direct {v1, p0, v0}, Lim/doit/pro/github/GitHubSync$5;-><init>(Landroid/content/Context;Ljava/lang/Thread$UncaughtExceptionHandler;)V
+    invoke-direct {v1, p0, v0}, Lim/doit/pro/github/GitHubSync$6;-><init>(Landroid/content/Context;Ljava/lang/Thread$UncaughtExceptionHandler;)V
 
     invoke-static {v1}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread$UncaughtExceptionHandler;)V
     :try_end_c
@@ -923,14 +907,14 @@
 
     goto :goto_e
 
-    .line 217
+    .line 250
     :catchall_d
     move-exception p0
 
     :goto_e
     nop
 
-    .line 218
+    .line 251
     return-void
 .end method
 
@@ -966,7 +950,7 @@
 .method public static now()Ljava/lang/String;
     .registers 3
 
-    .line 383
+    .line 416
     new-instance v0, Ljava/text/SimpleDateFormat;
 
     const-string v1, "yyyy-MM-dd HH:mm"
@@ -1026,24 +1010,24 @@
 .method private static readCrashLog(Landroid/content/Context;)Ljava/lang/String;
     .registers 8
 
-    .line 248
+    .line 281
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getExternalFilesDir(Ljava/lang/String;)Ljava/io/File;
 
     move-result-object p0
 
-    .line 249
+    .line 282
     sget-object v1, Landroid/os/Environment;->DIRECTORY_DOWNLOADS:Ljava/lang/String;
 
     invoke-static {v1}, Landroid/os/Environment;->getExternalStoragePublicDirectory(Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v1
 
-    .line 251
+    .line 284
     nop
 
-    .line 252
+    .line 285
     const/4 v2, 0x2
 
     new-array v3, v2, [Ljava/io/File;
@@ -1056,21 +1040,21 @@
 
     aput-object v1, v3, p0
 
-    .line 253
+    .line 286
     move-object p0, v0
 
     :goto_16
     if-ge v4, v2, :cond_54
 
-    .line 254
+    .line 287
     aget-object v1, v3, v4
 
-    .line 255
+    .line 288
     if-nez v1, :cond_1d
 
     goto :goto_51
 
-    .line 257
+    .line 290
     :cond_1d
     :try_start_1d
     new-instance v5, Ljava/io/File;
@@ -1079,7 +1063,7 @@
 
     invoke-direct {v5, v1, v6}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 258
+    .line 291
     invoke-virtual {v5}, Ljava/io/File;->exists()Z
 
     move-result v1
@@ -1088,7 +1072,7 @@
 
     goto :goto_51
 
-    .line 259
+    .line 292
     :cond_2b
     new-instance v1, Ljava/lang/String;
 
@@ -1100,7 +1084,7 @@
 
     invoke-direct {v1, v5, v6}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
 
-    .line 260
+    .line 293
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
@@ -1113,7 +1097,7 @@
 
     goto :goto_51
 
-    .line 261
+    .line 294
     :cond_41
     if-eqz p0, :cond_4d
 
@@ -1132,7 +1116,7 @@
     :cond_4d
     move-object p0, v1
 
-    .line 262
+    .line 295
     :cond_4e
     :goto_4e
     goto :goto_51
@@ -1142,19 +1126,19 @@
 
     goto :goto_4e
 
-    .line 253
+    .line 286
     :goto_51
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_16
 
-    .line 264
+    .line 297
     :cond_54
     if-nez p0, :cond_57
 
     return-object v0
 
-    .line 265
+    .line 298
     :cond_57
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -1174,7 +1158,7 @@
 
     move-result-object p0
 
-    .line 266
+    .line 299
     :cond_68
     return-object p0
 .end method
@@ -1187,22 +1171,22 @@
         }
     .end annotation
 
-    .line 415
+    .line 448
     new-instance v0, Ljava/io/FileInputStream;
 
     invoke-direct {v0, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 416
+    .line 449
     new-instance p0, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {p0}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 417
+    .line 450
     const/16 v1, 0x2000
 
     new-array v1, v1, [B
 
-    .line 419
+    .line 452
     :goto_e
     invoke-virtual {v0, v1}, Ljava/io/FileInputStream;->read([B)I
 
@@ -1216,11 +1200,11 @@
 
     goto :goto_e
 
-    .line 420
+    .line 453
     :cond_19
     invoke-virtual {v0}, Ljava/io/FileInputStream;->close()V
 
-    .line 421
+    .line 454
     invoke-virtual {p0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p0
@@ -1236,7 +1220,7 @@
         }
     .end annotation
 
-    .line 308
+    .line 341
     const-string v0, "GET"
 
     const/4 v1, 0x0
@@ -1245,7 +1229,7 @@
 
     move-result-object p0
 
-    .line 309
+    .line 342
     iget p1, p0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
 
     const/16 v0, 0x194
@@ -1254,7 +1238,7 @@
 
     return-object v1
 
-    .line 310
+    .line 343
     :cond_e
     iget p1, p0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
 
@@ -1262,7 +1246,7 @@
 
     if-ne p1, v0, :cond_24
 
-    .line 311
+    .line 344
     :try_start_14
     new-instance p1, Lorg/json/JSONObject;
 
@@ -1280,13 +1264,13 @@
 
     return-object p0
 
-    .line 312
+    .line 345
     :catch_22
     move-exception p0
 
     return-object v1
 
-    .line 310
+    .line 343
     :cond_24
     new-instance p1, Ljava/io/IOException;
 
@@ -1363,34 +1347,34 @@
 .method private static runAsync(Landroid/app/Activity;Ljava/lang/String;Lim/doit/pro/github/GitHubSync$Worker;Ljava/lang/Runnable;)V
     .registers 5
 
-    .line 351
+    .line 384
     const/4 v0, 0x0
 
     invoke-static {p0, p1, p2, p3, v0}, Lim/doit/pro/github/GitHubSync;->runAsync(Landroid/app/Activity;Ljava/lang/String;Lim/doit/pro/github/GitHubSync$Worker;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
 
-    .line 352
+    .line 385
     return-void
 .end method
 
 .method private static runAsync(Landroid/app/Activity;Ljava/lang/String;Lim/doit/pro/github/GitHubSync$Worker;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
     .registers 6
 
-    .line 356
+    .line 389
     invoke-static {p0, p1}, Lim/doit/pro/github/GitHubSync;->toast(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 357
+    .line 390
     new-instance p1, Ljava/lang/Thread;
 
-    new-instance v0, Lim/doit/pro/github/GitHubSync$6;
+    new-instance v0, Lim/doit/pro/github/GitHubSync$7;
 
-    invoke-direct {v0, p2, p0, p3, p4}, Lim/doit/pro/github/GitHubSync$6;-><init>(Lim/doit/pro/github/GitHubSync$Worker;Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
+    invoke-direct {v0, p2, p0, p3, p4}, Lim/doit/pro/github/GitHubSync$7;-><init>(Lim/doit/pro/github/GitHubSync$Worker;Landroid/app/Activity;Ljava/lang/Runnable;Ljava/lang/Runnable;)V
 
     invoke-direct {p1, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 372
+    .line 405
     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
 
-    .line 373
+    .line 406
     return-void
 .end method
 
@@ -1447,13 +1431,13 @@
 .method public static shareCrashLog(Landroid/app/Activity;)V
     .registers 5
 
-    .line 232
+    .line 265
     :try_start_0
     invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->readCrashLog(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 233
+    .line 266
     if-eqz v0, :cond_33
 
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -1468,7 +1452,7 @@
 
     goto :goto_33
 
-    .line 237
+    .line 270
     :cond_11
     new-instance v1, Landroid/content/Intent;
 
@@ -1476,24 +1460,24 @@
 
     invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 238
+    .line 271
     const-string v2, "text/plain"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 239
+    .line 272
     const-string v2, "android.intent.extra.SUBJECT"
 
     const-string v3, "Doit \u672c\u5730\u7248\u5d29\u6e83\u65e5\u5fd7"
 
     invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 240
+    .line 273
     const-string v2, "android.intent.extra.TEXT"
 
     invoke-virtual {v1, v2, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 241
+    .line 274
     const-string v0, "\u53d1\u9001\u5d29\u6e83\u65e5\u5fd7"
 
     invoke-static {v1, v0}, Landroid/content/Intent;->createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;
@@ -1502,10 +1486,10 @@
 
     invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 244
+    .line 277
     goto :goto_50
 
-    .line 234
+    .line 267
     :cond_33
     :goto_33
     const-string v0, "\u5f53\u524d\u6ca1\u6709\u5d29\u6e83\u65e5\u5fd7"
@@ -1514,14 +1498,14 @@
     :try_end_38
     .catchall {:try_start_0 .. :try_end_38} :catchall_39
 
-    .line 235
+    .line 268
     return-void
 
-    .line 242
+    .line 275
     :catchall_39
     move-exception v0
 
-    .line 243
+    .line 276
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -1542,7 +1526,7 @@
 
     invoke-static {p0, v0}, Lim/doit/pro/github/GitHubSync;->toast(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 245
+    .line 278
     :goto_50
     return-void
 .end method
@@ -1555,21 +1539,21 @@
         }
     .end annotation
 
-    .line 273
+    .line 306
     const-string v0, "doitim.db"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getDatabasePath(Ljava/lang/String;)Ljava/io/File;
 
     move-result-object p0
 
-    .line 274
+    .line 307
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
 
     move-result v0
 
     if-eqz v0, :cond_62
 
-    .line 275
+    .line 308
     new-instance v0, Ljava/io/File;
 
     invoke-virtual {p0}, Ljava/io/File;->getParentFile()Ljava/io/File;
@@ -1580,10 +1564,10 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 276
+    .line 309
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 278
+    .line 311
     :try_start_1a
     invoke-virtual {p0}, Ljava/io/File;->getPath()Ljava/lang/String;
 
@@ -1599,7 +1583,7 @@
     :try_end_24
     .catchall {:try_start_1a .. :try_end_24} :catchall_54
 
-    .line 279
+    .line 312
     :try_start_24
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -1636,20 +1620,20 @@
     :try_start_44
     invoke-virtual {v1}, Landroid/database/sqlite/SQLiteDatabase;->close()V
 
-    .line 280
+    .line 313
     invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->readFile(Ljava/io/File;)[B
 
     move-result-object p0
     :try_end_4b
     .catchall {:try_start_44 .. :try_end_4b} :catchall_54
 
-    .line 284
+    .line 317
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 280
+    .line 313
     return-object p0
 
-    .line 279
+    .line 312
     :catchall_4f
     move-exception v2
 
@@ -1660,11 +1644,11 @@
     :try_end_54
     .catchall {:try_start_50 .. :try_end_54} :catchall_54
 
-    .line 281
+    .line 314
     :catchall_54
     move-exception v1
 
-    .line 282
+    .line 315
     :try_start_55
     invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->readFile(Ljava/io/File;)[B
 
@@ -1672,22 +1656,22 @@
     :try_end_59
     .catchall {:try_start_55 .. :try_end_59} :catchall_5d
 
-    .line 284
+    .line 317
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 282
+    .line 315
     return-object p0
 
-    .line 284
+    .line 317
     :catchall_5d
     move-exception p0
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 285
+    .line 318
     throw p0
 
-    .line 274
+    .line 307
     :cond_62
     new-instance p0, Ljava/io/IOException;
 
@@ -1706,19 +1690,19 @@
         }
     .end annotation
 
-    .line 291
+    .line 324
     const-string v0, "doitim.db"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getDatabasePath(Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v0
 
-    .line 292
+    .line 325
     invoke-virtual {v0}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v0
 
-    .line 293
+    .line 326
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v1
@@ -1742,7 +1726,7 @@
 
     throw p0
 
-    .line 294
+    .line 327
     :cond_1f
     :goto_1f
     new-instance v1, Ljava/io/File;
@@ -1751,12 +1735,12 @@
 
     invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 295
+    .line 328
     new-instance v0, Ljava/io/FileOutputStream;
 
     invoke-direct {v0, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 296
+    .line 329
     :try_start_2b
     invoke-virtual {v0, p1}, Ljava/io/OutputStream;->write([B)V
     :try_end_2e
@@ -1764,7 +1748,7 @@
 
     invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
 
-    .line 297
+    .line 330
     invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -1783,10 +1767,10 @@
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 298
+    .line 331
     return-void
 
-    .line 296
+    .line 329
     :catchall_44
     move-exception p0
 
@@ -1798,16 +1782,16 @@
 .method public static toast(Landroid/content/Context;Ljava/lang/String;)V
     .registers 4
 
-    .line 376
+    .line 409
     sget-object v0, Lim/doit/pro/github/GitHubSync;->MAIN:Landroid/os/Handler;
 
-    new-instance v1, Lim/doit/pro/github/GitHubSync$7;
+    new-instance v1, Lim/doit/pro/github/GitHubSync$8;
 
-    invoke-direct {v1, p0, p1}, Lim/doit/pro/github/GitHubSync$7;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lim/doit/pro/github/GitHubSync$8;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 380
+    .line 413
     return-void
 .end method
 
@@ -1828,6 +1812,250 @@
     move-result-object p0
 
     return-object p0
+.end method
+
+.method public static uploadSilent(Landroid/content/Context;)Z
+    .registers 3
+
+    .line 154
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_26
+
+    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->token(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    if-nez v1, :cond_e
+
+    goto :goto_26
+
+    .line 155
+    :cond_e
+    sget-object v1, Lim/doit/pro/github/GitHubSync;->UPLOAD_LOCK:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantLock;->tryLock()Z
+
+    move-result v1
+
+    if-nez v1, :cond_17
+
+    return v0
+
+    .line 156
+    :cond_17
+    new-instance v0, Ljava/lang/Thread;
+
+    new-instance v1, Lim/doit/pro/github/GitHubSync$4;
+
+    invoke-direct {v1, p0}, Lim/doit/pro/github/GitHubSync$4;-><init>(Landroid/content/Context;)V
+
+    invoke-direct {v0, v1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+
+    .line 167
+    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+
+    .line 168
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 154
+    :cond_26
+    :goto_26
+    return v0
+.end method
+
+.method private static uploadTo(Landroid/content/Context;Ljava/lang/String;)V
+    .registers 8
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 173
+    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->snapshot(Landroid/content/Context;)[B
+
+    move-result-object v0
+
+    .line 174
+    invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->gzip([B)[B
+
+    move-result-object v0
+
+    const/4 v1, 0x2
+
+    invoke-static {v0, v1}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 175
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "/repos/"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->repo(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "/contents/"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "doitim.db.gz"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 176
+    invoke-static {p0, v1}, Lim/doit/pro/github/GitHubSync;->remoteSha(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 177
+    new-instance v3, Lorg/json/JSONObject;
+
+    invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
+
+    .line 178
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "Doit backup "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-static {}, Lim/doit/pro/github/GitHubSync;->now()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "message"
+
+    invoke-virtual {v3, v5, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 179
+    const-string v4, "content"
+
+    invoke-virtual {v3, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 180
+    if-eqz v2, :cond_61
+
+    const-string v0, "sha"
+
+    invoke-virtual {v3, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 181
+    :cond_61
+    const-string v0, "PUT"
+
+    invoke-virtual {v3}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {p0, v0, v1, v2}, Lim/doit/pro/github/GitHubSync;->http(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lim/doit/pro/github/GitHubSync$HttpResp;
+
+    move-result-object v0
+
+    .line 182
+    iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
+
+    const/16 v2, 0xc8
+
+    if-eq v1, v2, :cond_a3
+
+    iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
+
+    const/16 v2, 0xc9
+
+    if-ne v1, v2, :cond_78
+
+    goto :goto_a3
+
+    .line 183
+    :cond_78
+    new-instance p0, Ljava/io/IOException;
+
+    new-instance p1, Ljava/lang/StringBuilder;
+
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "GitHub \u8fd4\u56de "
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    const-string v1, " "
+
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    iget-object v0, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->body:Ljava/lang/String;
+
+    invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->brief(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    .line 185
+    :cond_a3
+    :goto_a3
+    invoke-static {p0, p1}, Lim/doit/pro/github/GitHubSync;->setLastSync(Landroid/content/Context;Ljava/lang/String;)V
+
+    .line 186
+    return-void
 .end method
 
 .method public static wire(Landroid/app/Activity;)V
@@ -1935,7 +2163,7 @@
 .method private static writeFile(Ljava/io/File;Ljava/lang/String;)V
     .registers 4
 
-    .line 222
+    .line 255
     :try_start_0
     new-instance v0, Ljava/io/FileWriter;
 
@@ -1943,28 +2171,28 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/FileWriter;-><init>(Ljava/io/File;Z)V
 
-    .line 223
+    .line 256
     invoke-virtual {v0, p1}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
 
-    .line 224
+    .line 257
     const-string p0, "\n"
 
     invoke-virtual {v0, p0}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
 
-    .line 225
+    .line 258
     invoke-virtual {v0}, Ljava/io/FileWriter;->close()V
     :try_end_11
     .catchall {:try_start_0 .. :try_end_11} :catchall_12
 
     goto :goto_13
 
-    .line 226
+    .line 259
     :catchall_12
     move-exception p0
 
     :goto_13
     nop
 
-    .line 227
+    .line 260
     return-void
 .end method

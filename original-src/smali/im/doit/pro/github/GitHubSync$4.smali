@@ -3,12 +3,12 @@
 .source "GitHubSync.java"
 
 # interfaces
-.implements Lim/doit/pro/github/GitHubSync$Worker;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lim/doit/pro/github/GitHubSync;->doRestore(Landroid/app/Activity;Ljava/lang/Runnable;)V
+    value = Lim/doit/pro/github/GitHubSync;->uploadSilent(Landroid/content/Context;)Z
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,11 +17,22 @@
 .end annotation
 
 
+# instance fields
+.field final synthetic val$c:Landroid/content/Context;
+
+
 # direct methods
-.method constructor <init>()V
-    .registers 1
+.method constructor <init>(Landroid/content/Context;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
     .line 156
+    iput-object p1, p0, Lim/doit/pro/github/GitHubSync$4;->val$c:Landroid/content/Context;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,158 +40,66 @@
 
 
 # virtual methods
-.method public run(Landroid/content/Context;)V
-    .registers 5
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Exception;
-        }
-    .end annotation
-
-    .line 159
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v1, "/repos/"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-static {p1}, Lim/doit/pro/github/GitHubSync;->repo(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "/contents/"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, "doitim.db.gz"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
+.method public run()V
+    .registers 4
 
     .line 160
-    const-string v1, "GET"
+    :try_start_0
+    iget-object v0, p0, Lim/doit/pro/github/GitHubSync$4;->val$c:Landroid/content/Context;
 
-    const/4 v2, 0x0
+    const-string v1, "\u5b9a\u65f6\u4e0a\u4f20"
 
-    invoke-static {p1, v1, v0, v2}, Lim/doit/pro/github/GitHubSync;->access$300(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lim/doit/pro/github/GitHubSync$HttpResp;
-
-    move-result-object v0
-
-    .line 161
-    iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
-
-    const/16 v2, 0x194
-
-    if-eq v1, v2, :cond_80
-
-    .line 162
-    iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
-
-    const/16 v2, 0xc8
-
-    if-ne v1, v2, :cond_55
-
-    .line 163
-    new-instance v1, Lorg/json/JSONObject;
-
-    iget-object v0, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->body:Ljava/lang/String;
-
-    invoke-direct {v1, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
-
-    const-string v0, "content"
-
-    invoke-virtual {v1, v0}, Lorg/json/JSONObject;->getString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
+    invoke-static {v0, v1}, Lim/doit/pro/github/GitHubSync;->access$100(Landroid/content/Context;Ljava/lang/String;)V
+    :try_end_7
+    .catchall {:try_start_0 .. :try_end_7} :catchall_f
 
     .line 164
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
-
-    move-result-object v0
-
-    invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->access$500([B)[B
+    :goto_7
+    invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$000()Ljava/util/concurrent/locks/ReentrantLock;
 
     move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
     .line 165
-    invoke-static {p1, v0}, Lim/doit/pro/github/GitHubSync;->access$600(Landroid/content/Context;[B)V
-
-    .line 166
-    const-string v0, "\u4e0b\u8f7d"
-
-    invoke-static {p1, v0}, Lim/doit/pro/github/GitHubSync;->setLastSync(Landroid/content/Context;Ljava/lang/String;)V
-
-    .line 167
-    return-void
-
-    .line 162
-    :cond_55
-    new-instance p1, Ljava/io/IOException;
-
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "GitHub \u8fd4\u56de "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget-object v0, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->body:Ljava/lang/String;
-
-    invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->access$400(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-direct {p1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
-
-    throw p1
+    goto :goto_18
 
     .line 161
-    :cond_80
-    new-instance p1, Ljava/io/IOException;
+    :catchall_f
+    move-exception v0
 
-    const-string v0, "GitHub \u4e0a\u8fd8\u6ca1\u6709\u5907\u4efd\u6587\u4ef6"
+    .line 162
+    :try_start_10
+    const-string v1, "DoitBackup"
 
-    invoke-direct {p1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+    const-string v2, "scheduled backup failed"
 
-    throw p1
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    :try_end_17
+    .catchall {:try_start_10 .. :try_end_17} :catchall_19
+
+    goto :goto_7
+
+    .line 166
+    :goto_18
+    return-void
+
+    .line 164
+    :catchall_19
+    move-exception v0
+
+    invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$000()Ljava/util/concurrent/locks/ReentrantLock;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+
+    .line 165
+    goto :goto_23
+
+    :goto_22
+    throw v0
+
+    :goto_23
+    goto :goto_22
 .end method

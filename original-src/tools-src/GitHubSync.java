@@ -131,25 +131,58 @@ public class GitHubSync {
     }
 
     /** r61: 三参重载——失败也有回调（下拉刷新场景用它收尾动画，两参版失败不回调） */
+    /** r62: 手动（设置页/下拉）与定时备份共用一把锁，防止两路上传抢同一文件的 sha */
+    private static final java.util.concurrent.locks.ReentrantLock UPLOAD_LOCK =
+            new java.util.concurrent.locks.ReentrantLock();
+
     public static void doUpload(final Activity a, final Runnable onDone, final Runnable onFail) {
         runAsync(a, "正在上传备份…", new Worker() {
             @Override
             public void run(Context c) throws Exception {
-                byte[] raw = snapshot(c);
-                String b64 = Base64.encodeToString(gzip(raw), Base64.NO_WRAP);
-                String path = "/repos/" + repo(c) + "/contents/" + REMOTE_FILE;
-                String sha = remoteSha(c, path);
-                JSONObject body = new JSONObject();
-                body.put("message", "Doit backup " + now());
-                body.put("content", b64);
-                if (sha != null) body.put("sha", sha);
-                HttpResp r = http(c, "PUT", path, body.toString());
-                if (r.code != 200 && r.code != 201) {
-                    throw new IOException("GitHub 返回 " + r.code + " " + brief(r.body));
+                if (!UPLOAD_LOCK.tryLock()) throw new IOException("另一个备份正在进行，请稍候再试");
+                try {
+                    uploadTo(c, "上传");
+                } finally {
+                    UPLOAD_LOCK.unlock();
                 }
-                setLastSync(c, "上传");
             }
         }, onDone, onFail);
+    }
+
+    /** r62: 定时备份用——静默上传，无任何界面提示；撞上手动备份则跳过本次 */
+    public static boolean uploadSilent(final Context c) {
+        if (c == null || token(c).length() == 0) return false;
+        if (!UPLOAD_LOCK.tryLock()) return false;
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    uploadTo(c, "定时上传");
+                } catch (Throwable e) {
+                    android.util.Log.w("DoitBackup", "scheduled backup failed", e);
+                } finally {
+                    UPLOAD_LOCK.unlock();
+                }
+            }
+        }).start();
+        return true;
+    }
+
+    /** 上传核心（调用方须持有 UPLOAD_LOCK） */
+    private static void uploadTo(Context c, String what) throws Exception {
+        byte[] raw = snapshot(c);
+        String b64 = Base64.encodeToString(gzip(raw), Base64.NO_WRAP);
+        String path = "/repos/" + repo(c) + "/contents/" + REMOTE_FILE;
+        String sha = remoteSha(c, path);
+        JSONObject body = new JSONObject();
+        body.put("message", "Doit backup " + now());
+        body.put("content", b64);
+        if (sha != null) body.put("sha", sha);
+        HttpResp r = http(c, "PUT", path, body.toString());
+        if (r.code != 200 && r.code != 201) {
+            throw new IOException("GitHub 返回 " + r.code + " " + brief(r.body));
+        }
+        setLastSync(c, what);
     }
 
     public static void doRestore(final Activity a, final Runnable onDone) {

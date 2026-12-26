@@ -517,6 +517,7 @@
     <item type="id" name="ghs_token" />
     <item type="id" name="ghs_repo" />
     <item type="id" name="ghs_upload" />
+    <item type="id" name="ghs_schedule" />
     <item type="id" name="ghs_restore" />
     <item type="id" name="ghs_last_sync" />
     <item type="id" name="ghs_msg" />

@@ -478,9 +478,11 @@
     iput-object p1, p0, Lim/doit/pro/github/IssuePickerActivity;->emptyView:Landroid/widget/TextView;
 
     .line 81
-    iget-object v0, p0, Lim/doit/pro/github/IssuePickerActivity;->list:Landroid/widget/ListView;
+    iget-object p1, p0, Lim/doit/pro/github/IssuePickerActivity;->list:Landroid/widget/ListView;
 
-    invoke-virtual {v0, p1}, Landroid/widget/ListView;->setEmptyView(Landroid/view/View;)V
+    iget-object v0, p0, Lim/doit/pro/github/IssuePickerActivity;->emptyView:Landroid/widget/TextView;
+
+    invoke-virtual {p1, v0}, Landroid/widget/ListView;->setEmptyView(Landroid/view/View;)V
 
     .line 83
     invoke-static {p0}, Lim/doit/pro/github/GitHubSync;->token(Landroid/content/Context;)Ljava/lang/String;
@@ -491,7 +493,7 @@
 
     move-result p1
 
-    if-nez p1, :cond_7f
+    if-nez p1, :cond_81
 
     .line 84
     const-string p1, "\u8bf7\u5148\u5728 \u8bbe\u7f6e \u2192 GitHub \u540c\u6b65 \u91cc\u914d\u7f6e Token"
@@ -518,7 +520,7 @@
     return-void
 
     .line 90
-    :cond_7f
+    :cond_81
     new-instance p1, Lim/doit/pro/github/IssuePickerActivity$1;
 
     invoke-direct {p1, p0}, Lim/doit/pro/github/IssuePickerActivity$1;-><init>(Lim/doit/pro/github/IssuePickerActivity;)V
@@ -526,9 +528,11 @@
     iput-object p1, p0, Lim/doit/pro/github/IssuePickerActivity;->adapter:Landroid/widget/BaseAdapter;
 
     .line 136
-    iget-object v0, p0, Lim/doit/pro/github/IssuePickerActivity;->list:Landroid/widget/ListView;
+    iget-object p1, p0, Lim/doit/pro/github/IssuePickerActivity;->list:Landroid/widget/ListView;
 
-    invoke-virtual {v0, p1}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
+    iget-object v0, p0, Lim/doit/pro/github/IssuePickerActivity;->adapter:Landroid/widget/BaseAdapter;
+
+    invoke-virtual {p1, v0}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
 
     .line 137
     iget-object p1, p0, Lim/doit/pro/github/IssuePickerActivity;->list:Landroid/widget/ListView;

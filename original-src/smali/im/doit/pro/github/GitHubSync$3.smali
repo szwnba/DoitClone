@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 135
+    .line 139
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,191 +30,65 @@
 
 # virtual methods
 .method public run(Landroid/content/Context;)V
-    .registers 8
+    .registers 3
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 138
-    invoke-static {p1}, Lim/doit/pro/github/GitHubSync;->access$000(Landroid/content/Context;)[B
-
-    move-result-object v0
-
-    .line 139
-    invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->access$100([B)[B
-
-    move-result-object v0
-
-    const/4 v1, 0x2
-
-    invoke-static {v0, v1}, Landroid/util/Base64;->encodeToString([BI)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 140
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "/repos/"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-static {p1}, Lim/doit/pro/github/GitHubSync;->repo(Landroid/content/Context;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, "/contents/"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, "doitim.db.gz"
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 141
-    invoke-static {p1, v1}, Lim/doit/pro/github/GitHubSync;->access$200(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
     .line 142
-    new-instance v3, Lorg/json/JSONObject;
+    invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$000()Ljava/util/concurrent/locks/ReentrantLock;
 
-    invoke-direct {v3}, Lorg/json/JSONObject;-><init>()V
+    move-result-object v0
 
-    .line 143
-    new-instance v4, Ljava/lang/StringBuilder;
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->tryLock()Z
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    move-result v0
 
-    const-string v5, "Doit backup "
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-static {}, Lim/doit/pro/github/GitHubSync;->now()Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v4
-
-    const-string v5, "message"
-
-    invoke-virtual {v3, v5, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    if-eqz v0, :cond_21
 
     .line 144
-    const-string v4, "content"
+    :try_start_a
+    const-string v0, "\u4e0a\u4f20"
 
-    invoke-virtual {v3, v4, v0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    .line 145
-    if-eqz v2, :cond_61
-
-    const-string v0, "sha"
-
-    invoke-virtual {v3, v0, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    invoke-static {p1, v0}, Lim/doit/pro/github/GitHubSync;->access$100(Landroid/content/Context;Ljava/lang/String;)V
+    :try_end_f
+    .catchall {:try_start_a .. :try_end_f} :catchall_18
 
     .line 146
-    :cond_61
-    const-string v0, "PUT"
+    invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$000()Ljava/util/concurrent/locks/ReentrantLock;
 
-    invoke-virtual {v3}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+    move-result-object p1
 
-    move-result-object v2
-
-    invoke-static {p1, v0, v1, v2}, Lim/doit/pro/github/GitHubSync;->access$300(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lim/doit/pro/github/GitHubSync$HttpResp;
-
-    move-result-object v0
+    invoke-virtual {p1}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
     .line 147
-    iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
-
-    const/16 v2, 0xc8
-
-    if-eq v1, v2, :cond_a3
-
-    iget v1, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
-
-    const/16 v2, 0xc9
-
-    if-ne v1, v2, :cond_78
-
-    goto :goto_a3
+    nop
 
     .line 148
-    :cond_78
+    return-void
+
+    .line 146
+    :catchall_18
+    move-exception p1
+
+    invoke-static {}, Lim/doit/pro/github/GitHubSync;->access$000()Ljava/util/concurrent/locks/ReentrantLock;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+
+    .line 147
+    throw p1
+
+    .line 142
+    :cond_21
     new-instance p1, Ljava/io/IOException;
 
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "GitHub \u8fd4\u56de "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget v2, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->code:I
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    const-string v2, " "
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    iget-object v0, v0, Lim/doit/pro/github/GitHubSync$HttpResp;->body:Ljava/lang/String;
-
-    invoke-static {v0}, Lim/doit/pro/github/GitHubSync;->access$400(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
+    const-string v0, "\u53e6\u4e00\u4e2a\u5907\u4efd\u6b63\u5728\u8fdb\u884c\uff0c\u8bf7\u7a0d\u5019\u518d\u8bd5"
 
     invoke-direct {p1, v0}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p1
-
-    .line 150
-    :cond_a3
-    :goto_a3
-    const-string v0, "\u4e0a\u4f20"
-
-    invoke-static {p1, v0}, Lim/doit/pro/github/GitHubSync;->setLastSync(Landroid/content/Context;Ljava/lang/String;)V
-
-    .line 151
-    return-void
 .end method

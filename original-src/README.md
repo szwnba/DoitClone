@@ -1,4 +1,4 @@
-# 原版本地化版源码（基准版本 4.4.5-local-r61 / code 1414464）
+# 原版本地化版源码（基准版本 4.4.5-local-r62 / code 1414465）
 
 本目录是 doit.im v4.4.5（2015）APK 的 apktool 反编译产物 + 本地化补丁，
 **当前分发的 doit-local.apk 即由此树构建**。
@@ -30,6 +30,8 @@ apksigner sign --ks original-src/doit-reverse.keystore \
 | 11 | `res/values{,-ja,-zh-rCN}/strings.xml` + `smali/im/doit/pro/exp/BlindBoxActivity.smali` | `@string/waiting` 等待→**笔记**；`@string/empty_waiting` 改笔记语境文案；盲盒卡片"来自：等待"→"笔记" | **抽屉「等待」箱改名「笔记」**（r59）：显示名纯资源驱动（`BoxUtils.setBoxViewRes` 按箱子 type 名 getIdentifier 解析），DB 无 name 列——存量安装覆盖升级即生效，无需数据迁移；`icon_leftbox_waiting` 图标保持原样未动 |
 | 12 | `res/layout/fragment_task_detail.xml` + `smali/im/doit/pro/ai/AIAssistant$3.smali` | 任务详情 AI 行第二按钮 Kimi→**豆包**：按钮文案、跳转包名 `com.moonshot.kimichat`→`com.larus.nova`（Google Play/应用宝核实）；删除零引用死图标 `icon_ai_kimi.png` | **AI 跳转按钮换豆包**（r60）：三级降级链路（分享定向→打开App+剪贴板→仅复制）不变；资源 id `ai_kimi_btn` 保留与文案解耦，`icon_ai_deepseek.png` 同为死文件暂留 |
 | 13 | `smali/im/doit/pro/github/`（新增 PullBackup 4 文件、GitHubSync 重编译）+ `TaskListFragment.onRefreshStarted` | 新类 `PullBackup.backup(Activity, PullToRefreshLayout)`：busy 防抖、未配 token 提示、成功/失败回调均收尾下拉动画；GitHubSync 加三参 `doUpload(a, ok, fail)`（失败也回调）；`onRefreshStarted` 原一行 `sendSyncManyBroadcast()`（发广播给已中和的 DoitService，下拉无效果）换成 `PullBackup.backup` | **任务清单下拉=GitHub 备份**（r61）：复用既有备份管线（VACUUM INTO→gzip→Contents API PUT），设置页 GitHub 同步入口不变；源码 `tools-src/PullBackup.java`，stub 编译法（PullToRefreshLayout stub 不进包） |
+
+| 14 | `activity_github_sync.xml` + `ids.xml` + `strings.xml` + `AndroidManifest.xml` + `smali/im/doit/pro/github/`（新增 `ScheduledBackup`） | 「上传备份」下加原版 `LabelSwitchButton` 开关行「定时备份到 GitHub」（默认关）；新 receiver `ScheduledBackup` 监听自定义 FIRE + `BOOT_COMPLETED` + `MY_PACKAGE_REPLACED`；GitHubSync 抽出 `uploadTo` 核心、加 `UPLOAD_LOCK` 与静默入口 `uploadSilent` | **定时备份到 GitHub**（r62）：每天 9/11/…/23 点共 8 次静默上传（间隔固定 2 小时）；单次精确闹钟每次触发后重排下一个；开机/覆盖升级后自动补排；未配 Token 时开关自动弹回；与手动/下拉备份互斥（撞上则跳过本次）。源码 `tools-src/ScheduledBackup.java` |
 
 ### 补丁 10 说明（GitHub 备份）
 

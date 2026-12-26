@@ -319,6 +319,7 @@ Please go to Preferences in Doit.im for Web to reset the timezone."</string>
     <string name="ghs_token">GitHub Token</string>
     <string name="ghs_repo">Sync repository</string>
     <string name="ghs_upload">Upload backup to GitHub</string>
+    <string name="ghs_schedule">Scheduled backup to GitHub</string>
     <string name="ghs_restore">Restore from GitHub</string>
     <string name="support">Support</string>
     <string name="remind_me_on_weekends">Remind me on weekends</string>
